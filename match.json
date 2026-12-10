@@ -1,0 +1,23 @@
+{
+  "frame": "map",
+  "width": 206,
+  "height": 251,
+  "resolution": 0.05,
+  "origin": [
+    -3.87,
+    -8.3,
+    0.0
+  ],
+  "grid_sha256": "9c359fdd8dcad31106e3aea1f7f33ccf95e526b251afd7200ad17b4ad27c520f",
+  "goals": {
+    "work": [
+      4.79,
+      0.0
+    ],
+    "home": [
+      0.0,
+      0.0
+    ]
+  },
+  "home_yaw_deg": 0.0
+}
