@@ -5,7 +5,7 @@ map_yaml="$nav_dir/maps/wheeltec_map.yaml"
 nav_ws="${MATCH_NAV_WS:-$HOME/nav2_ws}"
 case "${1:-help}" in
     help|-h|--help)
-        echo "Usage: bash match_nav.sh start|localize|nav|load|status|work --yaw-deg DEG|home [--yaw-deg DEG]"
+        echo "Usage: bash match_nav.sh start|localize|nav|load|status|work [--yaw-deg DEG]|home [--yaw-deg DEG]"
         exit 0
         ;;
 esac

@@ -1,12 +1,12 @@
 # X5 比赛导航
 
-这是 2026-12-10 现场版本的归档。下面的点位和 `match.json` 是当时的配置。新场地提供起点与柜前点各自的 `map` 坐标 `(x, y, yaw)` 后，更新 `goals.home`、`goals.work` 和 `home_yaw_deg`，并在发送 `work` 目标时传入柜前 `--yaw-deg`。坐标单位为米，朝向单位为度。`home` 用于返航，出发前仍需在 RViz 确认当前 AMCL 位姿。
+本仓库保存比赛地图和当前点位配置。更换场地后，在 `match.json` 中更新 `goals.home`、`goals.work`、`home_yaw_deg` 和 `work_yaw_deg`。坐标单位为米，朝向单位为度。`home` 用于返航，出发前在 RViz 确认当前 AMCL 位姿。
 
 比赛地图使用原始 PGM。原始地图参数保存在 `maps/wheeltec_map_original.yaml`。本入口使用 `free_thresh: 0.19`，让 Nav2 将灰度 205 的栅格保留为未知区。坐标均为 `map` 系下的米。
 
 | 目标 | x | y | 停车朝向 |
 |---|---:|---:|---|
-| 工作区 | 4.79 | 0.00 | 每次用 `--yaw-deg` 指定 |
+| 工作区 | 4.79 | 0.00 | 使用 `match.json` 中示教的 `work_yaw_deg` |
 | 返回起点 | 0.00 | 0.00 | 默认 0°，可用 `--yaw-deg` 覆盖 |
 
 ## 安装
@@ -33,17 +33,17 @@ bash ~/x5_match_nav_20261210/match_nav.sh start
 
 ```bash
 bash ~/x5_match_nav_20261210/match_nav.sh status
-bash ~/x5_match_nav_20261210/match_nav.sh work --yaw-deg 0
+bash ~/x5_match_nav_20261210/match_nav.sh work
 bash ~/x5_match_nav_20261210/match_nav.sh home
 ```
 
-工作区命令的 `0` 只是填写示例。按现场柜面替换朝向，`0°` 朝地图 +X，`90°` 朝地图 +Y。返回起点如需不同朝向，使用 `home --yaw-deg 角度`。
+`work` 和 `home` 都可以用 `--yaw-deg` 临时指定朝向。`0°` 朝地图 +X，`90°` 朝地图 +Y。
 
 目标命令会验证在线栅格与比赛地图一致，并检查 AMCL 和 Nav2 的生命周期状态，然后等待 Nav2 的结果。收到 `Arrived` 代表 Nav2 报告目标成功。运行途中可在发送目标的终端按 Ctrl+C 请求取消。
 
 可先在电脑上预览坐标和朝向，预览无需 ROS 环境。
 
 ```bash
-python match_nav.py work --yaw-deg 0 --preview
+python match_nav.py work --preview
 python match_nav.py home --preview
 ```
