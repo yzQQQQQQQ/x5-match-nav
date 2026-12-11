@@ -127,9 +127,8 @@ def main():
     modes.add_parser("load")
     for name in ("work", "home"):
         goal = modes.add_parser(name)
-        default_yaw = config.get(f"{name}_yaw_deg")
-        goal.add_argument("--yaw-deg", type=float, required=default_yaw is None,
-                          default=default_yaw)
+        goal.add_argument("--yaw-deg", type=float, required=name == "work",
+                          default=config["home_yaw_deg"])
         goal.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     goal_pose = None
